@@ -1,0 +1,101 @@
+.hero {
+  padding-top: 150px;
+  padding-bottom: 5rem;
+  position: relative;
+}
+
+.heroContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-dark);
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  color: #555;
+  max-width: 550px;
+}
+
+.ctaButton {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background-color 0.2s, transform 0.2s;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.ctaButton:hover {
+  background-color: #3a4a1c;
+  transform: translateY(-2px);
+}
+
+.imageContainer {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.heroBackgroundShape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.blobSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.heroImage {
+  object-fit: contain;
+  width: 550px;
+  height: 550px;
+  margin-right: -50px;
+}
+
+@media (max-width: 768px) {
+  .heroContainer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .content {
+    margin-bottom: 4rem;
+  }
+
+  .imageBackground {
+    top: -50px;
+    right: -50px;
+    width: 400px;
+    height: 400px;
+  }
+
+  .heroImage {
+    width: 300px;
+    height: 300px;
+  }
+}

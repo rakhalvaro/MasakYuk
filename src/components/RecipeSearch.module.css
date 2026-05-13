@@ -1,0 +1,406 @@
+.recipeSearchSection {
+  padding: 150px 0 6rem 0;
+  min-height: calc(100vh - 150px);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header Section */
+.header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.subheadingWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.chefIcon {
+  color: #666;
+  width: 24px;
+  height: 24px;
+}
+
+.subheading {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.heading {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.description {
+  font-size: 1.2rem;
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Search Interface */
+.searchContainer {
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 6rem;
+  position: relative;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 60px;
+  padding: 0.75rem 0.75rem 0.75rem 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  flex-wrap: wrap;
+}
+
+.searchBar:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.searchIcon {
+  color: #888;
+  margin-right: 1.5rem;
+  width: 28px;
+  height: 28px;
+}
+
+.inputWrapper {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.inputPill {
+  display: flex;
+  align-items: center;
+  background-color: #e5e7eb;
+  color: #333;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.removePillBtn {
+  background: none;
+  border: none;
+  color: #666;
+  margin-left: 0.5rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.removePillBtn:hover {
+  color: #d9534f;
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 1.1rem;
+  color: #333;
+  background: transparent;
+  min-width: 150px;
+}
+
+.searchInput::placeholder {
+  color: #aaa;
+}
+
+.searchButton {
+  background-color: #3a4a1c;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 1rem 3rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin-left: 1rem;
+}
+
+.searchButton:hover {
+  background-color: var(--color-primary);
+}
+
+.searchButton:active {
+  transform: scale(0.98);
+}
+
+/* Autocomplete Suggestions */
+.suggestionsDropdown {
+  position: absolute;
+  top: 5rem;
+  left: 2rem;
+  right: 10rem;
+  background-color: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+}
+
+.suggestionItem {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  color: #555;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.suggestionItem:hover {
+  background-color: #f3f4f6;
+  color: var(--color-primary);
+}
+
+.suggestionItem strong {
+  color: #111;
+}
+
+.suggestionEmpty {
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  color: #999;
+  font-style: italic;
+}
+
+/* Popular Ingredients */
+.popularSection {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.popularLabel {
+  font-size: 1rem;
+  color: #888;
+  padding-left: 1.5rem;
+}
+
+.pillContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-left: 1rem;
+}
+
+.pillButton {
+  background-color: #e5e7eb;
+  border: none;
+  border-radius: 30px;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  color: #555;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.pillButton:hover:not(:disabled) {
+  background-color: #d1d5db;
+  color: #333;
+}
+
+.pillButtonSelected {
+  background-color: #3a4a1c !important;
+  color: white !important;
+  opacity: 1 !important;
+  cursor: not-allowed;
+}
+
+/* Empty State */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #bbb;
+  margin-top: 2rem;
+}
+
+.emptyIcon {
+  margin-bottom: 1.5rem;
+  stroke-width: 2.5;
+  width: 80px;
+  height: 80px;
+}
+
+.emptyStateText {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* Results State */
+.resultsContainer {
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.resultsHeader {
+  margin-bottom: 2rem;
+}
+
+.resultsHeading {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  margin-bottom: 0.5rem;
+}
+
+.resultsSubtitle {
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.recipeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.recipeCard {
+  background-color: #e5e5e5;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardImagePlaceholder {
+  width: 100%;
+  height: 200px;
+  background-color: #a0a0a0;
+}
+
+.cardContent {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 0.5rem;
+}
+
+.cardDesc {
+  font-size: 0.9rem;
+  color: #444;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* No Results Box */
+.noResultsBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  border: 1px dashed #ccc;
+  border-radius: 20px;
+  padding: 4rem 2rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.noResultsIcon {
+  color: #aaa;
+  margin-bottom: 1rem;
+}
+
+.noResultsTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.noResultsText {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .heading {
+    font-size: 2.5rem;
+  }
+  
+  .searchBar {
+    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  }
+  
+  .searchButton {
+    padding: 0.8rem 2rem;
+    margin-left: 0.5rem;
+  }
+  
+  .suggestionsDropdown {
+    left: 1rem;
+    right: 1rem;
+    top: auto;
+  }
+  
+  .recipeGrid {
+    grid-template-columns: 1fr;
+  }
+}
